@@ -3,7 +3,7 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include <iostream>
-
+using namespace std;
 int main() {
     // Player State Primitives
     int playerFloor = 1;
@@ -12,7 +12,7 @@ int main() {
     int time = INITIAL_TIME;
     int score = INITIAL_SCORE;
     
-    char inventory[MAX_INVENTORY_CAPACITY];
+    char inventory[MAX_INVENTORY_CAPACITY]={};
     int inventoryCount = 0;
     int emergencyTripsLeft = 0;
 
@@ -20,8 +20,8 @@ int main() {
     bool objectives[NUM_OBJECTIVES] = { false };
 
     // Building Connectivity & Entity Parallel Matrices
-    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
-    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM];
+    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]={};
+    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM]={};
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] = { 0 };
 
     const char* mapFile = "data/building.txt";
@@ -37,7 +37,27 @@ int main() {
         std::cerr << "Error: Could not load " << initStateFile << "\n";
         return 1;
     }
-
+    char choice;
+    bool resumed=false;
+    cout<<"Resume saved game? (y/n): ";
+    cin>>choice;
+    if(choice=='y'||choice=='Y')
+    resumed=loadGameStateFromFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score,
+                                       inventory, inventoryCount, objectives,
+                                      emergencyTripsLeft, roomEntities, entityCounts);
+                                if(!resumed){
+                                    do{
+                                        cout<<"Start floor and room: ";
+                                        cin>>playerFloor>>playerRoom;
+                                        if(cin.fail()) {
+                                            if(cin.eof())
+                                            return 1;
+                                        cin.clear();
+                                        cin.ignore(256, '\n');
+                                        }
+                                    }
+                                    while(!validateStartingRoom(playerFloor, playerRoom, horizontalConn));
+                                }
     std::cout << "===========================================\n";
     std::cout << " THE LAST TRAIN - SIMULATION INITIALIZED   \n";
     std::cout << "===========================================\n";
