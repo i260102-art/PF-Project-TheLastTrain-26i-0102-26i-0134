@@ -274,7 +274,7 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                         cout<<"Input closed. Exiting."<<endl;
                         return;
                       }
-                      bool lift2Operational=objectives[OBJ_FUSE_COLLECTED] && objectives[OBJ_LIFT_PASS];
+                      bool lift2Operational=objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS];
                       objectives[OBJ_LIFT2_ACTIVE]=lift2Operational;
                       if(stringEquals(command, "move")) {
                         int targetFloor, targetRoom;

@@ -5,10 +5,11 @@
 using namespace std;
 
 static void printBar(int value, int maxValue) {
-    int num;
-    if (maxValue>0)
+    int num = 0;
+    if (maxValue>0) {
         num = value * 10/ maxValue;
         num = clampInt(num, 0, 10);
+    }
          cout << "[";
         for (int i = 0; i < 10; i++) {
          cout << (i < num ? '#' : '.');

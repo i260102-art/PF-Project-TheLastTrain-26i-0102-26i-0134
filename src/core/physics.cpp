@@ -76,8 +76,8 @@ bool canTraverse(int targetFloor, int targetRoom, char connType, const char inve
 }
 
 void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime){
-    energy = (energy, deltaEnergy,0, MAX_ENERGY);
-    time = (time, deltaTime, 0, MAX_TIME);
+    energy = clampInt(energy + deltaEnergy, 0, MAX_ENERGY);
+time = clampInt(time + deltaTime, 0, MAX_TIME);
 }
 
 void applyScoreDelta(int& score, int deltaScore) {
