@@ -12,7 +12,7 @@ const int MAX_TIME = 50;
 const int INITIAL_ENERGY = 100;
 const int INITIAL_TIME = 50;
 const int INITIAL_SCORE = 0;
-
+const int MAX_SCORE = 520;
 // --- Inventory & Array Capacities ---
 const int MAX_INVENTORY_CAPACITY = 10;
 const int MAX_ENTITIES_PER_ROOM = 5;

@@ -2,7 +2,6 @@
 #include "util.h"
 #include "physics.h"
 
-// Door lock mechanics, lifts, and cabinet verification without structures
 bool canUseLift1(int fromFloor, int toFloor) {
     bool a = (fromFloor == 1 || fromFloor == 2);
     bool b = (toFloor == 1 || toFloor == 2);
