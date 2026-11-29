@@ -1,0 +1,22 @@
+GAME SUMMARY OF THE LAST TRAIN
+DEFEAT
+Final score:120
+Remaining energy:45
+Remaining time:12
+Objectives:
+[X] Master key collected
+[X] Clue digit 4 found
+[ ] Clue digit 2 found
+[ ] Clue digit 7 found
+[ ] Cabinet Unlocked
+[ ] Train Acquired
+[ ] Fuse Collected
+[ ] Fuse Installed
+[ ] Lift Pass Collected
+[ ] Lift 2 Active
+[ ] Passenger Rescued
+[ ] Cat Carrier Collected
+[ ] Cat Secured
+[ ] Train Prepared
+[ ] Mission Won
+[ ] Mission Failed
